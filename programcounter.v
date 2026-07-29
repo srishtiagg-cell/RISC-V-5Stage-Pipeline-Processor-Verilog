@@ -1,0 +1,16 @@
+module PC_Module(
+    input clk,
+    input rst,
+    input [31:0] PC_Next,
+    output reg [31:0] PC
+);
+
+always @(posedge clk or negedge rst)
+begin
+    if (!rst)
+        PC <= 32'd0;
+    else
+        PC <= PC_Next;
+end
+
+endmodule
